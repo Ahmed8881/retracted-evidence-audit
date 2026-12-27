@@ -1,7 +1,6 @@
 """Fetch the pinned source files into data/. Nothing here is redistributed in the repo."""
 import json
 import time
-import zipfile
 from pathlib import Path
 
 import fsspec
@@ -21,8 +20,9 @@ FILES = {
     "treccovid_queries.parquet": HF.format("BeIR/trec-covid", "7e16fde3016c639c7f856e803f4bab92645562c4", "queries/queries-00000-of-00001.parquet"),
     "treccovid_qrels.tsv": HF.format("BeIR/trec-covid-qrels", "532ac68ee6756ac22c9346eebf65bd3c6a042e10", "test.tsv"),
     "scifact_corpus.parquet": HF.format("BeIR/scifact", "b3b5335604bf5ee3c4447671af975ea25143d4f5", "corpus/corpus-00000-of-00001.parquet"),
-    # The zip, unlike the parquet copy, keeps the PubMed link of each document.
-    "nfcorpus.zip": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip",
+    "nfcorpus_corpus.parquet": HF.format("BeIR/nfcorpus", "b5026a0e96e8a7ac4f95f482a596389289d46269", "corpus/corpus-00000-of-00001.parquet"),
+    # The original release; its document dump holds the PubMed link of each document.
+    "nfcorpus.tar.gz": "https://www.cl.uni-heidelberg.de/downloads/statnlp/nfcorpus.tar.gz",
 }
 
 
@@ -82,8 +82,6 @@ def main():
     DATA.mkdir(exist_ok=True)
     for name, url in FILES.items():
         fetch(name, url)
-    with zipfile.ZipFile(DATA / "nfcorpus.zip") as z:
-        (DATA / "nfcorpus.jsonl").write_bytes(z.read("nfcorpus/corpus.jsonl"))
     fetch_pubmedqa_ids()
     fetch_scifact_ids()
 
