@@ -9,7 +9,7 @@ from metrics import cluster_bootstrap, ndcg_at_k, rank_in, win_rate
 
 def row(id="1", nature="Retraction", title="", doi=None, pmid=None, notice_doi=None, day=date(2020, 1, 1)):
     return dict(id=id, nature=nature, title=norm_title(title), doi=doi, pmid=pmid, notice_doi=notice_doi,
-                notice_pmid=None, date=day, replaced=False)
+                notice_pmid=None, date=day, administrative=False)
 
 
 def test_identifiers_are_normalised():
@@ -26,6 +26,7 @@ def test_title_normalisation_ignores_case_accents_and_marker():
 @pytest.mark.parametrize("title,text,expected", [
     ("RETRACTED: A trial", "", True), ("Retracted Article: A trial", "", True), ("[WITHDRAWN] A trial", "", True),
     ("A trial [RETRACTED]", "", True), ("A trial", "This article has been retracted at the request of", True),
+    ("A trial", "The authors have withdrawn this manuscript", True),
     ("Retraction of the lung during surgery", "", False), ("A trial", "The retracted muscle was measured", False),
     ("Citations to retracted papers", "", False),
 ])
@@ -35,7 +36,8 @@ def test_marker_detection(title, text, expected):
 
 def test_identifier_beats_title_and_title_only_is_labelled():
     index = RetractionIndex([row("1", title="one long shared title here", doi="10.1000/a"), row("2", title="short", doi="10.1000/b")])
-    assert index.match(["10.1000/a"], [], "other") == ("doi", index.by_doi["10.1000/a"])
+    assert index.match(["10.1000/a"], [], "One long shared title here: with a subtitle") == ("doi", index.by_doi["10.1000/a"])
+    assert index.match(["10.1000/a"], [], "Proceedings of a meeting")[0] == "conflict"
     assert index.match(["10.1000/z"], [], "One long shared title here")[0] == "title"
     assert index.match([], [], "short") == (None, None)
 
@@ -44,11 +46,11 @@ def test_reinstated_papers_corrections_and_notices_are_not_retracted():
     index = RetractionIndex([
         row("1", doi="10.1000/back"), row("2", "Reinstatement", doi="10.1000/back", day=date(2021, 1, 1)),
         row("3", "Correction", doi="10.1000/fix"), row("4", doi="10.1000/a", notice_doi="10.1000/notice"),
-        row("5", doi="10.1000/same", notice_doi="10.1000/same")])
+        row("5", title="a paper", doi="10.1000/same", notice_doi="10.1000/same")])
     assert index.match(["10.1000/back"])[0] is None
     assert index.match(["10.1000/fix"])[0] is None
     assert index.match(["10.1000/notice"])[0] == "notice"
-    assert index.match(["10.1000/same"])[0] == "doi"
+    assert index.match(["10.1000/same"], title="A paper")[0] == "doi"
 
 
 def test_ndcg_matches_hand_calculation():

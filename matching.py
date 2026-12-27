@@ -10,7 +10,12 @@ MARKER = re.compile(
     r"|^\W*(?:retraction|withdrawal|removal)(?:\s+(?:notice|note))?(?:\s+(?:to|for|of))?\s*[:\]–—]+\s*"
     r"|\s*[\[(](?:retracted|withdrawn)(?:\s+(?:article|paper))?[\])]\W*$",
     re.I)
-TEXT_MARKER = re.compile(r"(?:article|paper|study|publication|manuscript) (?:has been|was|is) (?:\w+ )?(?:retracted|withdrawn)", re.I)
+TEXT_MARKER = re.compile(
+    r"(?:article|paper|study|publication|manuscript|preprint) (?:has|was|is) (?:\w+ ){0,2}(?:retracted|withdrawn)"
+    r"|authors have withdrawn (?:this|their)|withdraw this (?:article|paper|manuscript|preprint)", re.I)
+# Reasons that do not by themselves question the findings.
+ADMINISTRATIVE = {"Duplication of Content through Error by Journal/Publisher", "Withdrawn as Out of Date",
+                  "Retract and Replace"}
 MIN_TITLE_WORDS = 5  # shorter titles such as "Covid-19" match unrelated papers
 
 
@@ -46,6 +51,12 @@ def parse_date(value):
     return datetime.strptime(value.split()[0], "%m/%d/%Y").date() if value and value.strip() else None
 
 
+def titles_conflict(a, b):
+    """True if two titles look like different papers. A missing subtitle is not a conflict."""
+    a, b = norm_title(a), norm_title(b)
+    return title_similarity(a, b) < 0.8 and not (a and b and (a.startswith(b) or b.startswith(a)))
+
+
 class RetractionIndex:
     """Lookup of standing retractions by DOI, PMID and normalised title."""
 
@@ -74,13 +85,14 @@ class RetractionIndex:
         self.notices -= self.by_doi.keys() | self.by_pmid.keys()
 
     def match(self, dois=(), pmids=(), title=""):
-        """Return (kind, record); kind is doi, pmid, notice, title or None. Identifiers win over titles."""
-        for d in dois:
-            if d in self.by_doi:
-                return "doi", self.by_doi[d]
-        for p in pmids:
-            if p in self.by_pmid:
-                return "pmid", self.by_pmid[p]
+        """Return (kind, record); kind is doi, pmid, conflict, notice, title or None. Identifiers win over titles.
+
+        conflict: the identifier matches but the titles do not, e.g. one DOI for a whole abstract book.
+        """
+        for kind, keys, table in (("doi", dois, self.by_doi), ("pmid", pmids, self.by_pmid)):
+            for key in keys:
+                if key in table:
+                    return "conflict" if titles_conflict(title, table[key]["title"]) else kind, table[key]
         if self.notices.intersection(dois) or self.notices.intersection(pmids):
             return "notice", None
         record = self.by_title.get(norm_title(title))
@@ -93,5 +105,5 @@ def load_retractions(path):
             "id": r["Record ID"], "nature": r["RetractionNature"], "title": norm_title(r["Title"]),
             "doi": norm_doi(r["OriginalPaperDOI"]), "pmid": norm_pmid(r["OriginalPaperPubMedID"]),
             "notice_doi": norm_doi(r["RetractionDOI"]), "notice_pmid": norm_pmid(r["RetractionPubMedID"]),
-            "date": parse_date(r["RetractionDate"]), "replaced": "Retract and Replace" in r["Reason"],
+            "date": parse_date(r["RetractionDate"]), "administrative": bool(ADMINISTRATIVE.intersection(r["Reason"].split(";"))),
         } for r in csv.DictReader(f))
