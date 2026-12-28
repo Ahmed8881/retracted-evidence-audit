@@ -284,7 +284,12 @@
    },
    "largest_topic_drop": 0.0,
    "topics_with_retracted_in_top_10": 0,
-   "topics_with_unmarked_retracted_in_top_10": 0
+   "topics_with_unmarked_retracted_in_top_10": 0,
+   "ndcg_change_from_adding": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
   },
   "MiniLM": {
    "ndcg_before": 0.6999271841715523,
@@ -296,7 +301,12 @@
    },
    "largest_topic_drop": -0.22009176629808014,
    "topics_with_retracted_in_top_10": 19,
-   "topics_with_unmarked_retracted_in_top_10": 18
+   "topics_with_unmarked_retracted_in_top_10": 18,
+   "ndcg_change_from_adding": {
+    "estimate": -0.028416500478380312,
+    "low": -0.043239779310645626,
+    "high": -0.015593160969834947
+   }
   },
   "MedCPT": {
    "ndcg_before": 0.7151002552964897,
@@ -308,7 +318,12 @@
    },
    "largest_topic_drop": -0.06625422345438903,
    "topics_with_retracted_in_top_10": 4,
-   "topics_with_unmarked_retracted_in_top_10": 4
+   "topics_with_unmarked_retracted_in_top_10": 4,
+   "ndcg_change_from_adding": {
+    "estimate": -0.0030053285304753197,
+    "low": -0.008310851389304262,
+    "high": 0.0008479771610093612
+   }
   },
   "system_order_before": [
    "MedCPT",

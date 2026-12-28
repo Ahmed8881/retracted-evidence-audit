@@ -257,6 +257,11 @@ def run(limit=None):
                 "ndcg_change": cluster_bootstrap(change, list(queries)), "largest_topic_drop": float(change.min()),
                 "topics_with_retracted_in_top_10": sum(bool(record.keys() & set(runs[q][:10])) for q in queries),
                 "topics_with_unmarked_retracted_in_top_10": sum(bool(unmarked & set(runs[q][:10])) for q in queries)}
+        if label == "rerank":
+            standard = before
+        else:  # the added papers are mostly unjudged, so the metric counts them as not relevant
+            for name in score:
+                out[label][name]["ndcg_change_from_adding"] = cluster_bootstrap(before[name] - standard[name], list(queries))
         for when, value in (("before", before), ("after", after)):
             out[label][f"system_order_{when}"] = sorted(score, key=lambda n: -value[n].mean())
     out["retracted_in_bm25_top_50"] = sum(d in record for q in queries for d in top[q])
