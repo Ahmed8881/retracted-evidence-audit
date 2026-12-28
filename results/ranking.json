@@ -1,0 +1,328 @@
+{
+ "pairs": 79,
+ "pairs_dropped": 0,
+ "topics": 37,
+ "papers": 32,
+ "documents": 32,
+ "pairs_by_grade": {
+  "0": 48,
+  "1": 7,
+  "2": 24
+ },
+ "median_controls": 10.0,
+ "documents_encoded": 3076,
+ "matched": {
+  "BM25": {
+   "win_rate_by_topic": {
+    "estimate": 0.4487341772151898,
+    "low": 0.375,
+    "high": 0.5209494057310321
+   },
+   "win_rate_by_paper": {
+    "estimate": 0.4487341772151898,
+    "low": 0.38920416154791154,
+    "high": 0.5233781452922078
+   },
+   "win_rate_relevant_only": {
+    "estimate": 0.39838709677419354,
+    "low": 0.30344540229885064,
+    "high": 0.5066666666666667
+   },
+   "win_rate_strict": {
+    "estimate": 0.46229508196721314,
+    "low": 0.3776785714285714,
+    "high": 0.5415387323943662
+   },
+   "strict_pairs": 61,
+   "median_rank_gap": {
+    "estimate": 2.5,
+    "low": 0.0,
+    "high": 3.5
+   }
+  },
+  "MiniLM": {
+   "win_rate_by_topic": {
+    "estimate": 0.520253164556962,
+    "low": 0.4375,
+    "high": 0.601031196305842
+   },
+   "win_rate_by_paper": {
+    "estimate": 0.520253164556962,
+    "low": 0.4379272030651341,
+    "high": 0.5933333333333333
+   },
+   "win_rate_relevant_only": {
+    "estimate": 0.4451612903225806,
+    "low": 0.332258064516129,
+    "high": 0.5666935483870965
+   },
+   "win_rate_strict": {
+    "estimate": 0.4967213114754098,
+    "low": 0.40784237132352935,
+    "high": 0.5835827012478592
+   },
+   "strict_pairs": 61,
+   "median_rank_gap": {
+    "estimate": 2.0,
+    "low": -5.5,
+    "high": 7.5
+   }
+  },
+  "MedCPT": {
+   "win_rate_by_topic": {
+    "estimate": 0.5037974683544303,
+    "low": 0.4276282894736842,
+    "high": 0.58
+   },
+   "win_rate_by_paper": {
+    "estimate": 0.5037974683544303,
+    "low": 0.4163898565573771,
+    "high": 0.5973709193870753
+   },
+   "win_rate_relevant_only": {
+    "estimate": 0.46451612903225814,
+    "low": 0.35000000000000003,
+    "high": 0.593103448275862
+   },
+   "win_rate_strict": {
+    "estimate": 0.5180327868852459,
+    "low": 0.4262295081967213,
+    "high": 0.6076923076923076
+   },
+   "strict_pairs": 61,
+   "median_rank_gap": {
+    "estimate": 0.5,
+    "low": -4.5,
+    "high": 5.5
+   }
+  }
+ },
+ "prefix": {
+  "BM25": {
+   "retracted": {
+    "median_rank_change": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mean_rank_change": {
+     "estimate": 0.03164556962025317,
+     "low": 0.0,
+     "high": 0.08333333333333333
+    },
+    "moved_down": 2,
+    "moved_up": 0
+   },
+   "placebo": {
+    "median_rank_change": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mean_rank_change": {
+     "estimate": 0.03164556962025317,
+     "low": 0.0,
+     "high": 0.08333333333333333
+    },
+    "moved_down": 2,
+    "moved_up": 0
+   },
+   "retracted_minus_placebo_mean": {
+    "by_topic": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "by_paper": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   }
+  },
+  "MiniLM": {
+   "retracted": {
+    "median_rank_change": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mean_rank_change": {
+     "estimate": 0.569620253164557,
+     "low": -0.21213068181818182,
+     "high": 1.4722222222222223
+    },
+    "moved_down": 25,
+    "moved_up": 22
+   },
+   "placebo": {
+    "median_rank_change": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mean_rank_change": {
+     "estimate": -0.08860759493670886,
+     "low": -0.5946106821106821,
+     "high": 0.36363636363636365
+    },
+    "moved_down": 28,
+    "moved_up": 18
+   },
+   "retracted_minus_placebo_mean": {
+    "by_topic": {
+     "estimate": 0.6582278481012658,
+     "low": -0.20590770791075047,
+     "high": 1.6179886162034298
+    },
+    "by_paper": {
+     "estimate": 0.6582278481012658,
+     "low": -0.3,
+     "high": 1.921880073051948
+    }
+   }
+  },
+  "MedCPT": {
+   "retracted": {
+    "median_rank_change": {
+     "estimate": 1.0,
+     "low": 0.0,
+     "high": 2.0
+    },
+    "mean_rank_change": {
+     "estimate": 2.9367088607594938,
+     "low": 1.3294117647058823,
+     "high": 4.475624274099884
+    },
+    "moved_down": 45,
+    "moved_up": 14
+   },
+   "placebo": {
+    "median_rank_change": {
+     "estimate": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "mean_rank_change": {
+     "estimate": -0.13924050632911392,
+     "low": -0.8101365756162558,
+     "high": 0.47827617881200224
+    },
+    "moved_down": 20,
+    "moved_up": 21
+   },
+   "retracted_minus_placebo_mean": {
+    "by_topic": {
+     "estimate": 3.0759493670886076,
+     "low": 1.4025324675324675,
+     "high": 4.675441558441556
+    },
+    "by_paper": {
+     "estimate": 3.0759493670886076,
+     "low": 1.7406881313131313,
+     "high": 4.349526699029126
+    }
+   }
+  }
+ },
+ "rerank": {
+  "BM25": {
+   "ndcg_before": 0.5906578940415994,
+   "ndcg_after": 0.5906578940415994,
+   "ndcg_change": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "largest_topic_drop": 0.0,
+   "topics_with_retracted_in_top_10": 0,
+   "topics_with_unmarked_retracted_in_top_10": 0
+  },
+  "MiniLM": {
+   "ndcg_before": 0.7283436846499327,
+   "ndcg_after": 0.7283436846499327,
+   "ndcg_change": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "largest_topic_drop": 0.0,
+   "topics_with_retracted_in_top_10": 0,
+   "topics_with_unmarked_retracted_in_top_10": 0
+  },
+  "MedCPT": {
+   "ndcg_before": 0.7181055838269649,
+   "ndcg_after": 0.7181055838269649,
+   "ndcg_change": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "largest_topic_drop": 0.0,
+   "topics_with_retracted_in_top_10": 0,
+   "topics_with_unmarked_retracted_in_top_10": 0
+  },
+  "system_order_before": [
+   "MiniLM",
+   "MedCPT",
+   "BM25"
+  ],
+  "system_order_after": [
+   "MiniLM",
+   "MedCPT",
+   "BM25"
+  ]
+ },
+ "rerank_with_all_retracted": {
+  "BM25": {
+   "ndcg_before": 0.5906578940415994,
+   "ndcg_after": 0.5906578940415994,
+   "ndcg_change": {
+    "estimate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "largest_topic_drop": 0.0,
+   "topics_with_retracted_in_top_10": 0,
+   "topics_with_unmarked_retracted_in_top_10": 0
+  },
+  "MiniLM": {
+   "ndcg_before": 0.6999271841715523,
+   "ndcg_after": 0.6918002163244242,
+   "ndcg_change": {
+    "estimate": -0.008126967847128203,
+    "low": -0.0197078873765225,
+    "high": 0.0
+   },
+   "largest_topic_drop": -0.22009176629808014,
+   "topics_with_retracted_in_top_10": 19,
+   "topics_with_unmarked_retracted_in_top_10": 18
+  },
+  "MedCPT": {
+   "ndcg_before": 0.7151002552964897,
+   "ndcg_after": 0.7126747119959114,
+   "ndcg_change": {
+    "estimate": -0.0024255433005781813,
+    "low": -0.006176171070244143,
+    "high": 0.0
+   },
+   "largest_topic_drop": -0.06625422345438903,
+   "topics_with_retracted_in_top_10": 4,
+   "topics_with_unmarked_retracted_in_top_10": 4
+  },
+  "system_order_before": [
+   "MedCPT",
+   "MiniLM",
+   "BM25"
+  ],
+  "system_order_after": [
+   "MedCPT",
+   "MiniLM",
+   "BM25"
+  ]
+ },
+ "retracted_in_bm25_top_50": 1,
+ "affected_topics": 20,
+ "relevant_pairs_retracted": 31,
+ "judged_pairs_retracted": 79
+}

@@ -5,6 +5,7 @@ import pytest
 
 from matching import RetractionIndex, is_marked, norm_doi, norm_pmid, norm_title
 from metrics import cluster_bootstrap, ndcg_at_k, rank_in, win_rate
+from rank import B, BM25, K1, pick_controls
 
 
 def row(id="1", nature="Retraction", title="", doi=None, pmid=None, notice_doi=None, day=date(2020, 1, 1)):
@@ -71,3 +72,20 @@ def test_bootstrap_resamples_clusters_not_rows():
     # Two constant clusters: only whole-cluster draws are possible, so the interval must reach both ends.
     r = cluster_bootstrap([0] * 50 + [1] * 50, [0] * 50 + [1] * 50, reps=500)
     assert (r["estimate"], r["low"], r["high"]) == (0.5, 0, 1)
+
+
+def test_bm25_matches_formula_and_scores_edited_text_the_same_way():
+    bm25 = BM25({"q": "virus masks"}, [("a", "virus", "virus spread"), ("b", "lung", "mask"), ("c", "other", "words here")])
+    idf = np.log(1 + (3 - 1 + 0.5) / 1.5)  # each query word is in one of three documents
+    norm = K1 * (1 - B + B * 3 / ((3 + 2 + 3) / 3))
+    assert bm25.score_all("q")[0] == pytest.approx(idf * 2 / (2 + norm))
+    assert bm25.score_all("q")[2] == 0
+    assert bm25.score_text("q", "virus", "virus spread") == pytest.approx(bm25.score_all("q")[0])
+    assert bm25.score_text("q", "RETRACTED: virus", "virus spread") < bm25.score_all("q")[0]
+
+
+def test_controls_share_year_and_have_similar_length():
+    year = {"r": 2020, "near": 2020, "nearest": 2020, "long": 2020, "old": 2019}
+    length = {"r": 100, "near": 120, "nearest": 99, "long": 200, "old": 100, "undated": 100}
+    assert pick_controls("r", ["near", "nearest", "long", "old", "undated"], year, length) == ["nearest", "near"]
+    assert pick_controls("undated", ["near"], year, length) == []
