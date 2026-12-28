@@ -4,7 +4,7 @@ Medical search and question-answering systems are often tested on fixed collecti
 
 ## Answer
 
-**The papers are there, and almost none are marked.** Matching by DOI or PubMed ID finds 504 retracted entries, about 1 per 1,000. Of these, 491 carry no retraction marker in the text that was read.
+**The papers are there, and almost none are marked.** Matching by DOI or PubMed ID finds 504 retracted entries, about 1 per 1,000. Of these, 491 carry no retraction marker in the text that was read. For the 370 PubMedQA entries that text was only the question. In the three collections where titles and abstracts were read, 121 of 134 carry no marker.
 
 | benchmark | documents | retracted | per 1,000 | no marker | no marker and retracted before release | title-only matches, unchecked |
 |---|---|---|---|---|---|---|
@@ -25,13 +25,16 @@ These are full counts, not samples, so they have no sampling interval. Their err
 | MiniLM (small general encoder) | 0.520 | 0.438 to 0.601 |
 | MedCPT (biomedical encoder) | 0.504 | 0.428 to 0.580 |
 
-This rests on 79 topic-paper pairs from 32 papers and 37 topics. The intervals are wide: a difference of about 10 points in either direction could be missed.
+This rests on 79 topic-paper pairs from 32 papers and 37 topics. The intervals are wide: a difference of about 10 points in either direction could be missed. For the 31 pairs judged relevant, the values are 0.398 (0.303 to 0.507) for BM25, 0.445 (0.332 to 0.567) for MiniLM and 0.465 (0.350 to 0.593) for MedCPT. All three are below 0.5 and all three intervals include it, so this group is too small to settle the question.
 
 ![Retracted papers per benchmark, and how they rank against matched papers](results/figure.png)
 
 **A "RETRACTED:" title prefix moves a paper only a little.** The effect is measured against a neutral "ARTICLE:" prefix, in candidate lists with a median of 72 papers. With MedCPT the paper drops 3.1 more places on average (95% interval 1.4 to 4.7). With MiniLM the drop is 0.7 places (-0.2 to 1.6). With BM25 there is no difference.
 
-**Benchmark scores do not change in the standard setup.** When the encoders rerank the top 50 BM25 results, nDCG@10 is the same whether or not retracted papers count as relevant, because none reaches a top 10. Only one retracted paper is in any BM25 top 50. As a stress test, all 122 retracted papers were added to every topic's list. The change was then -0.008 for MiniLM (-0.020 to 0.000) and -0.002 for MedCPT (-0.006 to 0.000), and the order of the systems stayed the same.
+**Benchmark scores do not change in the standard setup.** When the encoders rerank the top 50 BM25 results, nDCG@10 is the same whether or not retracted papers count as relevant, because none reaches a top 10. Only one retracted paper is in any BM25 top 50. As a stress test, all 122 retracted papers were added to every topic's list. Two things then happen:
+
+- Adding them lowers nDCG@10 by 0.028 for MiniLM (0.016 to 0.043), from 0.728 to 0.700. For MedCPT the change is -0.003 (-0.008 to 0.001), from 0.718 to 0.715. MedCPT now ranks above MiniLM. Only 79 of the 6,100 added topic-paper pairs have a relevance judgement, and the metric counts the rest as not relevant. No control papers were added for comparison, so this drop cannot be blamed on retraction.
+- Counting the retracted papers as not relevant then changes the score by a further -0.008 for MiniLM (-0.020 to 0.000) and -0.002 for MedCPT (-0.006 to 0.000). This step does not change the order of the systems.
 
 ## Run it
 
